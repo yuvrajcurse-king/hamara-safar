@@ -93,18 +93,18 @@
 
 [[redirects]]
   from = "/publish"
-  to = "/publish.html"
-  status = 301
+  to = "/admin/"
+  status = 302
 
 [[redirects]]
   from = "/submit"
-  to = "/publish.html"
-  status = 301
+  to = "/admin/"
+  status = 302
 
 [[redirects]]
   from = "/community"
-  to = "/publish.html"
-  status = 301
+  to = "/library.html"
+  status = 302
 
 # SPA-style fallback not needed for multi-page static site
 # Catch-all 404 stays as Netlify default

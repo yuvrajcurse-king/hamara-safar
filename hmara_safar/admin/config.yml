@@ -1,0 +1,51 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "assts/uploads"
+public_folder: "/assts/uploads"
+
+collections:
+  - name: "website"
+    label: "Website"
+    files:
+      - name: "library"
+        label: "Stories, comics & characters"
+        file: "content/library.json"
+        format: "json"
+        fields:
+          - label: "Homepage title"
+            name: "siteTitle"
+            widget: "string"
+          - label: "Homepage subtitle"
+            name: "tagline"
+            widget: "string"
+          - label: "Library introduction"
+            name: "intro"
+            widget: "text"
+          - label: "Stories"
+            name: "stories"
+            widget: "list"
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "Story title", name: "title", widget: "string" }
+              - { label: "Short description", name: "description", widget: "text" }
+              - { label: "Story PDF", name: "pdf", widget: "file" }
+              - { label: "Cover image (optional)", name: "cover", widget: "image", required: false }
+          - label: "Comic pages"
+            name: "comicPages"
+            widget: "list"
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "Page title", name: "title", widget: "string" }
+              - { label: "Caption (optional)", name: "caption", widget: "string", required: false }
+              - { label: "Comic image", name: "image", widget: "image" }
+          - label: "Characters"
+            name: "characters"
+            widget: "list"
+            summary: "{{fields.name}}"
+            fields:
+              - { label: "Character name", name: "name", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+              - { label: "From which story?", name: "story", widget: "string", required: false }
+              - { label: "Character sketch", name: "image", widget: "image" }

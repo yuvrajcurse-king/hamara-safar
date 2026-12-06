@@ -189,8 +189,8 @@ html, body {
 
 <div id="main-wrap">
   <div id="title">
-    <div class="title-main">HAMARA SAFAR</div>
-    <div class="title-sub">Ek Adhuri Dastaan</div>
+    <div class="title-main" id="site-title">HAMARA SAFAR</div>
+    <div class="title-sub" id="site-tagline">Ek Adhuri Dastaan</div>
   </div>
 
   <div class="btn-wrap">
@@ -200,7 +200,7 @@ html, body {
     <a href="abot.html" class="continue-btn">About creator of site</a>
     <a href="about.html" class="continue-btn">About writer of Hamara Safar</a>
     <a href="manga.html" class="continue-btn">Comic</a>
-    <a href="publish.html" class="continue-btn">Publish Your Work</a>
+    <a href="library.html" class="continue-btn">STORY LIBRARY</a>
     <a href="support.html" class="continue-btn">Donate For Poor chldrens</a>
     <a href="https://www.instagram.com/jaystory_2605?igsh=ZWd1MHpkdW16ZW9j" class="continue-btn">Joinus on instagram</a>
   </div>
@@ -210,6 +210,17 @@ html, body {
 <img src="assts/lalten.webp" class="lantern right-lantern" loading="lazy" alt="">
 
 <script>
+  fetch("content/library.json")
+    .then(response => {
+      if (!response.ok) throw new Error("Could not load editable homepage text.");
+      return response.json();
+    })
+    .then(content => {
+      if (content.siteTitle) document.getElementById("site-title").textContent = content.siteTitle;
+      if (content.tagline) document.getElementById("site-tagline").textContent = content.tagline;
+    })
+    .catch(error => console.error(error));
+
   // ===== AUTO UNMUTE MUSIC ON FIRST INTERACTION =====
   const bgMusic = document.getElementById('bgMusic');
   let musicStarted = false;
